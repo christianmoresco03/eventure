@@ -1,4 +1,4 @@
-![Eventure](banner.png)
+![Eventure](eventure-banner.jpg)
 
 
 # Eventure
