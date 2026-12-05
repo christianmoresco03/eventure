@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" role="img" aria-label="eventure — Meet through experiences">
+  <!-- Full lockup: mark + lowercase wordmark. Wordmark uses Bricolage Grotesque 800; outline the text before print use. -->
+  <g transform="translate(0 4)">
+    <path fill="#FF6B35" d="M32 6C20.4 6 11.5 14.9 11.5 26.3c0 14.4 16.6 28.2 19.3 30.4a1.9 1.9 0 0 0 2.4 0c2.7-2.2 19.3-16 19.3-30.4C52.5 14.9 43.6 6 32 6Z"/>
+    <circle cx="27" cy="26" r="8" fill="#FFFFFF"/>
+    <circle cx="37" cy="26" r="8" fill="#FFFFFF"/>
+    <path fill="#181818" d="M32 19.76A8 8 0 0 1 32 32.24A8 8 0 0 1 32 19.76Z"/>
+  </g>
+  <text x="66" y="42" fill="#181818" font-family="'Bricolage Grotesque', 'Hanken Grotesk', Arial, sans-serif" font-weight="800" font-size="40" letter-spacing="-1.6">eventure</text>
+  <text x="68" y="62" fill="#181818" fill-opacity=".6" font-family="'Hanken Grotesk', Arial, sans-serif" font-weight="500" font-size="12.5">Meet through experiences.</text>
+</svg>
