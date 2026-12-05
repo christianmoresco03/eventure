@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFF8F2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Eventure — meet through experiences. Post a plan, find people to share it with in Milan.">
+  <title>Eventure — Meet through experiences</title>
+  <link rel="icon" href="assets/logo-app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo-app-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body data-mode="friendship">
+  <div id="app" class="app"></div>
+  <div id="sheet-root"></div>
+  <div id="toast-root" class="toasts" aria-live="polite"></div>
+
+  <noscript>Eventure needs JavaScript to run.</noscript>
+
+  <!-- Core -->
+  <script src="js/core/util.js"></script>
+  <!-- Data: catalog + mock seed (replace seed with API responses when a backend exists) -->
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/seed.js"></script>
+  <!-- Services: state, selectors, API facade, demo simulation -->
+  <script src="js/services/store.js"></script>
+  <script src="js/services/select.js"></script>
+  <script src="js/services/sim.js"></script>
+  <script src="js/services/api.js"></script>
+  <!-- UI -->
+  <script src="js/ui/icons.js"></script>
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/overlays.js"></script>
+  <script src="js/ui/auth.js"></script>
+  <!-- Screens -->
+  <script src="js/screens/home.js"></script>
+  <script src="js/screens/explore.js"></script>
+  <script src="js/screens/create.js"></script>
+  <script src="js/screens/plans.js"></script>
+  <script src="js/screens/profile.js"></script>
+  <script src="js/screens/invite.js"></script>
+  <script src="js/screens/user.js"></script>
+  <script src="js/screens/chat.js"></script>
+  <!-- Shell -->
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
