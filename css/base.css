@@ -1,0 +1,177 @@
+/* Reset, platform baseline, and the app shell (top bar, mode switch, navigation, desktop columns). */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; scroll-padding-top: 120px;
+  -webkit-tap-highlight-color: transparent;   /* no grey flash on tap */
+  overscroll-behavior: none;                  /* the app owns its scroll, no pull-to-refresh */
+  background: var(--bg);
+}
+body {
+  margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text);
+  font: 400 1rem/1.5 var(--font-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background-color .35s var(--ease-out), color .35s var(--ease-out);
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, a, [role="button"], label, summary { touch-action: manipulation; }
+button, [role="button"], [role="tab"], .chip, .tab, .sidenav, .seg__opt, .modeswitch {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+input, textarea, select { font-size: 16px; } /* below 16px, iOS zooms into the field */
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+::selection { background: rgba(255, 107, 53, .3); color: inherit; }
+input, textarea { caret-color: var(--accent); }
+* { scrollbar-color: var(--line-strong) transparent; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--inverse); color: var(--on-inverse); padding: 10px 14px; border-radius: 12px; }
+.skip:focus { top: 12px; }
+.i { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ---------- Logo ---------- */
+.logo { display: inline-flex; align-items: center; gap: 6px; }
+.logo-mark { flex-shrink: 0; }
+.logo-mark .lm-lens { fill: var(--charcoal); }
+.logo__word { font: 800 1.5rem/1 var(--font-display); letter-spacing: -.055em; color: var(--text); padding-bottom: 3px; font-variation-settings: 'wdth' 100; }
+
+/* ---------- Shell ---------- */
+.app { min-height: 100dvh; }
+.sidebar, .rail { display: none; }
+.main { min-width: 0; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo account" "mode mode";
+  align-items: center; gap: 10px 12px; padding: calc(10px + var(--safe-t)) var(--gutter) 10px;
+  background: var(--glass); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+.topbar__logo { grid-area: logo; justify-self: start; }
+.account { grid-area: account; }
+.modeswitch { grid-area: mode; display: none; }
+body.show-mode .modeswitch { display: grid; }
+
+/* Mode switch: the one control that reframes the whole app. */
+.modeswitch {
+  position: relative; grid-template-columns: 1fr 1fr; padding: 4px; height: 52px;
+  background: var(--surface); border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.modeswitch__thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+  border-radius: var(--r-pill); background: var(--orange);
+  transition: transform .45s var(--ease-drawer), background-color .3s var(--ease-out);
+}
+body[data-mode="dating"] .modeswitch__thumb { transform: translateX(100%); background: var(--offwhite); }
+.modeswitch__opt {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 0; background: none; border-radius: var(--r-pill);
+  font: 700 1rem/1 var(--font-display); letter-spacing: -.01em; color: var(--text-3); transition: color .3s;
+}
+.modeswitch__opt .i { width: 18px; height: 18px; }
+.modeswitch__opt.is-active { color: var(--charcoal); }
+
+/* Account button (top right) */
+.account {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0; border: 0; background: none; border-radius: var(--r-pill);
+  transition: transform .16s var(--ease-out);
+}
+.account:active { transform: scale(.96); }
+.account--guest { padding: 0 14px 0 10px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong); font-weight: 600; font-size: .9375rem; }
+.account .avatar { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
+
+/* ---------- View ---------- */
+.view { display: block; padding: 0 var(--gutter) calc(var(--nav-h) + var(--safe-b) + 40px); max-width: 680px; margin: 0 auto; outline: none; }
+body.hide-tabbar .view { padding-bottom: 24px; }
+.view--enter { animation: view-in .26s var(--ease-out) both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Bottom tab bar (mobile) ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+  height: calc(var(--nav-h) + var(--safe-b)); padding: 0 6px var(--safe-b);
+  background: var(--glass); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  box-shadow: 0 -1px 0 var(--line);
+}
+body.hide-tabbar .tabbar { display: none; }
+.tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: var(--nav-h); color: var(--text-3); font-size: .6875rem; font-weight: 600; letter-spacing: .01em;
+}
+.tab .i { width: 24px; height: 24px; transition: transform .16s var(--ease-out); }
+.tab.is-active { color: var(--text); }
+.tab.is-active .i { color: var(--accent); stroke-width: 2.1; }
+.tab:active .i { transform: scale(.88); }
+.tab__home {
+  display: grid; place-items: center; width: 54px; height: 54px; margin-top: -20px; border-radius: 50%;
+  background: var(--charcoal); box-shadow: 0 10px 24px -10px rgba(24, 24, 24, .6); transition: transform .16s var(--ease-out);
+}
+body[data-mode="dating"] .tab__home { box-shadow: 0 0 0 1.5px rgba(255, 248, 242, .14), 0 10px 24px -10px rgba(0, 0, 0, .8); }
+.tab--center.is-active .tab__home { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5.5px var(--accent), 0 10px 24px -10px rgba(24, 24, 24, .6); }
+.tab--center:active .tab__home { transform: scale(.93); }
+.badge {
+  position: absolute; top: 8px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--accent); color: var(--on-accent); font: 700 .6875rem/18px var(--font-text); text-align: center;
+  font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* ---------- Full-screen pages on mobile ---------- */
+@media (max-width: 899px) {
+  body[data-screen="invite"] .topbar, body[data-screen="chat"] .topbar { display: none; }
+}
+
+/* ---------- Hover lives only where a precise pointer exists ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .sidenav:hover { background: var(--fill); color: var(--text); }
+}
+
+/* ---------- Desktop: sidebar + column (+ rail) ---------- */
+@media (min-width: 900px) {
+  :root { --gutter: 28px; }
+  .app { display: grid; grid-template-columns: 240px minmax(0, 640px); justify-content: center; column-gap: 32px; }
+  .sidebar {
+    position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 28px; padding: 26px 8px 28px 0;
+  }
+  .sidebar__logo { padding: 6px 14px; }
+  .sidebar__nav { display: grid; gap: 4px; }
+  .sidenav {
+    position: relative; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 16px; border-radius: 16px;
+    font-weight: 600; color: var(--text-2); transition: background-color .2s, color .2s;
+  }
+  .sidenav .i { width: 24px; height: 24px; }
+  .sidenav.is-active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-card); }
+  .sidenav.is-active .i { color: var(--accent); stroke-width: 2.1; }
+  .sidenav .badge { position: static; margin-left: auto; box-shadow: none; }
+  .sidebar__tag { margin-top: auto; padding: 0 16px; font: 700 1.25rem/1.15 var(--font-display); letter-spacing: -.02em; color: var(--text-3); max-width: 12ch; }
+
+  .topbar { grid-template-columns: 1fr auto; grid-template-areas: "mode account"; padding: 18px var(--gutter) 14px; }
+  .topbar__logo { display: none; }
+  body.show-mode .modeswitch { width: min(380px, 100%); }
+  .tabbar { display: none; }
+  .view { padding-bottom: 64px; max-width: none; }
+}
+
+@media (min-width: 1240px) {
+  .app { grid-template-columns: 240px minmax(0, 640px) 300px; }
+  .rail { display: block; position: sticky; top: 0; align-self: start; padding: 22px 0 28px; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* ---------- View transitions (mode switch, card → detail) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: var(--ease-out); }
+html.vt-mode::view-transition-old(root) { animation: vt-blur-out .3s var(--ease-out) both; }
+html.vt-mode::view-transition-new(root) { animation: vt-blur-in .36s var(--ease-out) both; }
+@keyframes vt-blur-out { to { opacity: 0; filter: blur(6px); } }
+@keyframes vt-blur-in { from { opacity: 0; filter: blur(6px); } }
+::view-transition-group(plan-hero) { animation-duration: .42s; animation-timing-function: var(--ease-drawer); }
+::view-transition-old(plan-hero), ::view-transition-new(plan-hero) { height: 100%; object-fit: cover; animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
